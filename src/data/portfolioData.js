@@ -103,7 +103,7 @@ export const experienceData = [
     linkedin: 'https://www.linkedin.com/in/itz-ankit-siwach/',
     roles: [
       {
-        title: 'Software Engineer · Consultant - Analytics (GenAI)',
+        title: 'Associate Software Engineer',
         type: 'Full-time',
         duration: 'May 2026 – Present',
       },
