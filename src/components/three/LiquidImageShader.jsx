@@ -106,7 +106,8 @@ function ShaderPlane({ imageSrc, pointerRef, isHovered, onReady }) {
       if (!mounted) return;
       tex.minFilter = THREE.LinearFilter;
       tex.magFilter = THREE.LinearFilter;
-      tex.colorSpace = THREE.SRGBColorSpace;
+      // Pass raw sRGB values straight through the unlit ShaderMaterial without double-darkening
+      tex.colorSpace = THREE.NoColorSpace;
       tex.needsUpdate = true;
 
       const w = tex.image?.width || 16;
@@ -136,34 +137,34 @@ function ShaderPlane({ imageSrc, pointerRef, isHovered, onReady }) {
     return () => {
       mounted = false;
     };
-}, [imageSrc, loader, onReady]);
+  }, [imageSrc, loader, onReady]);
 
-useFrame((state, delta) => {
+  useFrame((state, delta) => {
     const mat = materialRef.current;
-  if (!mat) return;
-  const u = mat.uniforms;
+    if (!mat) return;
+    const u = mat.uniforms;
 
-  if (pendingTexRef.current) {
-    const { tex, w, h, src } = pendingTexRef.current;
-    u.uTexture1.value = tex;
-    u.uTexture2.value = tex;
-    u.uTex1Size.value.set(w, h);
-    u.uTex2Size.value.set(w, h);
-    currentSrcRef.current = src;
-    pendingTexRef.current = null;
-    onReady();
-  }
+    if (pendingTexRef.current) {
+      const { tex, w, h, src } = pendingTexRef.current;
+      u.uTexture1.value = tex;
+      u.uTexture2.value = tex;
+      u.uTex1Size.value.set(w, h);
+      u.uTex2Size.value.set(w, h);
+      currentSrcRef.current = src;
+      pendingTexRef.current = null;
+      onReady();
+    }
 
-  u.uTime.value = state.clock.getElapsedTime();
-  u.uPlaneSize.value.set(viewport.width, viewport.height);
-  u.uHover.value = THREE.MathUtils.lerp(
-    u.uHover.value,
-    isHovered.current ? 1 : 0,
-    0.08
-  );
-  u.uMouse.value.lerp(pointerRef.current, 0.12);
+    u.uTime.value = state.clock.getElapsedTime();
+    u.uPlaneSize.value.set(viewport.width, viewport.height);
+    u.uHover.value = THREE.MathUtils.lerp(
+      u.uHover.value,
+      isHovered.current ? 1 : 0,
+      0.08
+    );
+    u.uMouse.value.lerp(pointerRef.current, 0.12);
 
-  if (targetDispRef.current === 1) {
+    if (targetDispRef.current === 1) {
       u.uDispFactor.value = Math.min(1, u.uDispFactor.value + delta * 2.2);
       if (u.uDispFactor.value >= 1) {
         u.uTexture1.value = u.uTexture2.value;
@@ -174,17 +175,18 @@ useFrame((state, delta) => {
     }
   });
 
-return (
-  <mesh scale={[viewport.width, viewport.height, 1]}>
-    <planeGeometry args={[1, 1, 1, 1]} />
-    <shaderMaterial
-      ref={materialRef}
-      vertexShader={VERTEX_SHADER}
-      fragmentShader={FRAGMENT_SHADER}
-      uniforms={uniforms}
-    />
-  </mesh>
-);
+  return (
+    <mesh scale={[viewport.width, viewport.height, 1]}>
+      <planeGeometry args={[1, 1, 1, 1]} />
+      <shaderMaterial
+        ref={materialRef}
+        vertexShader={VERTEX_SHADER}
+        fragmentShader={FRAGMENT_SHADER}
+        uniforms={uniforms}
+        toneMapped={false}
+      />
+    </mesh>
+  );
 }
 
 export default function LiquidImageShader({ imageSrc, alt, inView }) {

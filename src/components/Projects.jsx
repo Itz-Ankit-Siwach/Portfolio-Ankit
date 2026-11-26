@@ -19,6 +19,13 @@ export default function Projects() {
   const secondary = projectsData.filter((p) => !p.isFeatured);
   const activePreview = projectsData[previewIdx] || featured;
 
+  const scrollToProjectCard = (projectId) => {
+    const el = document.getElementById(`project-card-${projectId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   return (
     <section id="projects" className="projects-section">
       <div className="container" ref={ref}>
@@ -42,8 +49,114 @@ export default function Projects() {
 
         {/* Midnight Editorial Bento + News Print Layout */}
         <div className="projects-bento">
+          {/* Interactive Shader Visual Reel at Start of Projects */}
+          <div ref={shaderRef} className="shader-reel-card">
+            <div className="media-frame-bar">
+              <span>VISUAL REEL // {activePreview.caseNumber} · {activePreview.title.toUpperCase()}</span>
+              <div className="media-switcher-pills">
+                {projectsData.map((p, i) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className={`media-switch-pill ${i === previewIdx ? 'active' : ''}`}
+                    onClick={() => setPreviewIdx(i)}
+                    aria-label={`Preview ${p.title}`}
+                  >
+                    0{i + 1}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="shader-reel-body">
+              <div
+                className="media-viewport shader-reel-viewport"
+                onClick={() => scrollToProjectCard(activePreview.id)}
+                title={`Scroll to ${activePreview.title}`}
+              >
+                {canRenderWebGL ? (
+                  <WebGLErrorBoundary
+                    fallback={
+                      <img
+                        src={activePreview.image}
+                        alt={activePreview.title}
+                        loading="lazy"
+                        className="case-img"
+                      />
+                    }
+                  >
+                    <Suspense
+                      fallback={
+                        <img
+                          src={activePreview.image}
+                          alt={activePreview.title}
+                          loading="lazy"
+                          className="case-img"
+                        />
+                      }
+                    >
+                      <LiquidImageShader
+                        imageSrc={activePreview.image}
+                        alt={activePreview.title}
+                        inView={shaderInView}
+                      />
+                    </Suspense>
+                  </WebGLErrorBoundary>
+                ) : (
+                  <img
+                    src={activePreview.image}
+                    alt={activePreview.title}
+                    loading="lazy"
+                    className="case-img"
+                  />
+                )}
+              </div>
+
+              <div className="shader-reel-meta">
+                <div className="shader-thumb-strip" role="tablist" aria-label="Select project visual">
+                  {projectsData.map((p, i) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={i === previewIdx}
+                      className={`shader-thumb-btn ${i === previewIdx ? 'active' : ''}`}
+                      onClick={() => setPreviewIdx(i)}
+                    >
+                      <img src={p.image} alt={p.title} className="shader-thumb-img" />
+                      <span className="shader-thumb-label">0{i + 1}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <span className="spec-label">{activePreview.category}</span>
+                <h4 className="shader-reel-title">{activePreview.title}</h4>
+                <p className="shader-reel-desc">{activePreview.description}</p>
+
+                <div className="shader-reel-actions">
+                  <button
+                    type="button"
+                    onClick={() => scrollToProjectCard(activePreview.id)}
+                    className="btn-secondary shader-scroll-btn"
+                  >
+                    <span>Jump to Details ↓</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(activePreview)}
+                    className="case-read-btn"
+                  >
+                    <span>Open Case Study</span>
+                    <FiArrowUpRight />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {featured && (
             <Tilt3DCard
+              id={`project-card-${featured.id}`}
               className="project-case-featured"
               maxTilt={3.5}
               initial={{ opacity: 0, y: 28 }}
@@ -124,64 +237,18 @@ export default function Projects() {
                 </div>
               </div>
 
-              <div
-                ref={shaderRef}
-                className="case-featured-media"
-                onClick={() => setSelectedProject(activePreview)}
-              >
-                <div className="media-frame-bar" onClick={(e) => e.stopPropagation()}>
-                  <span>PREVIEW // {activePreview.caseNumber}</span>
-                  <div className="media-switcher-pills">
-                    {projectsData.map((p, i) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        className={`media-switch-pill ${i === previewIdx ? 'active' : ''}`}
-                        onClick={() => setPreviewIdx(i)}
-                        aria-label={`Preview ${p.title}`}
-                      >
-                        0{i + 1}
-                      </button>
-                    ))}
-                  </div>
+              <div className="case-featured-media" onClick={() => setSelectedProject(featured)}>
+                <div className="media-frame-bar">
+                  <span>PREVIEW // HANDTRACK.EXE</span>
+                  <span>OPEN CASE STUDY ↗</span>
                 </div>
                 <div className="media-viewport">
-                  {canRenderWebGL ? (
-                    <WebGLErrorBoundary
-                      fallback={
-                        <img
-                          src={activePreview.image}
-                          alt={activePreview.title}
-                          loading="lazy"
-                          className="case-img"
-                        />
-                      }
-                    >
-                      <Suspense
-                        fallback={
-                          <img
-                            src={activePreview.image}
-                            alt={activePreview.title}
-                            loading="lazy"
-                            className="case-img"
-                          />
-                        }
-                      >
-                        <LiquidImageShader
-                          imageSrc={activePreview.image}
-                          alt={activePreview.title}
-                          inView={shaderInView}
-                        />
-                      </Suspense>
-                    </WebGLErrorBoundary>
-                  ) : (
-                    <img
-                      src={activePreview.image}
-                      alt={activePreview.title}
-                      loading="lazy"
-                      className="case-img"
-                    />
-                  )}
+                  <img
+                    src={featured.image}
+                    alt={featured.title}
+                    loading="lazy"
+                    className="case-img"
+                  />
                 </div>
               </div>
             </Tilt3DCard>
@@ -192,6 +259,7 @@ export default function Projects() {
             {secondary.map((project, idx) => (
               <Tilt3DCard
                 key={project.id}
+                id={`project-card-${project.id}`}
                 maxTilt={4.5}
                 className={`project-case-card ${idx === 0 ? 'ratio-major' : 'ratio-minor'}`}
                 initial={{ opacity: 0, y: 26 }}
@@ -369,6 +437,17 @@ export default function Projects() {
               </div>
 
               <div className="newsprint-modal-footer">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const targetId = selectedProject.id;
+                    setSelectedProject(null);
+                    setTimeout(() => scrollToProjectCard(targetId), 80);
+                  }}
+                  className="case-read-btn"
+                >
+                  <span>Scroll to Project Card ↓</span>
+                </button>
                 {selectedProject.github && (
                   <a
                     href={selectedProject.github}
