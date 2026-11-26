@@ -77,7 +77,7 @@ export default function Contact() {
             Have an interesting idea? <span className="text-gradient">Let's build something intelligent.</span>
           </h2>
           <p className="section-subtitle">
-            Open for AI/ML engineering roles, Generative AI development, and collaborative technical initiatives.
+            Open for AI/ML engineering roles, Generative AI development, and technical collaboration.
           </p>
         </motion.div>
 
@@ -122,7 +122,7 @@ export default function Contact() {
                 <span className="status-label">CURRENT AVAILABILITY</span>
               </div>
               <p className="availability-desc">
-                Currently actively exploring opportunities in <strong>AI/ML Engineering</strong>, <strong>Generative AI & Agentic Systems</strong>.
+                Open to <strong>AI/ML Engineering</strong> and <strong>Generative AI</strong> roles.
               </p>
             </div>
           </motion.div>

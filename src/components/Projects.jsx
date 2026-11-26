@@ -13,14 +13,14 @@ const projectsData = [
     fallbackImage: '/assets/smart-controller.png',
     aspectType: 'portrait',
     description:
-      'A full-stack computer vision application enabling users to control computer systems through hand gestures using OpenCV and MediaPipe. Features real-time tracking, gesture recognition, and responsive web controls.',
+      'Control a computer with hand gestures. Built with OpenCV and MediaPipe, it tracks hand landmarks in real time and maps them to system controls via a Flask backend.',
     technologies: ['Python', 'Flask', 'OpenCV', 'MediaPipe', 'Computer Vision', 'JavaScript'],
     github: 'https://github.com/Itz-Ankit-Siwach',
     live: 'https://smart-controller-website.onrender.com/',
     highlights: [
-      'Real-time hand landmark tracking and spatial coordinate mapping',
-      'Custom gesture classification engine integrated with Flask backend',
-      'Interactive web dashboard deployed with cloud-hosted live interface',
+      'Hand landmark tracking with real-time spatial coordinate mapping',
+      'Gesture classifier integrated with Flask backend',
+      'Web dashboard with cloud-hosted live interface',
     ],
   },
   {
@@ -32,14 +32,14 @@ const projectsData = [
     fallbackImage: '/emotion-detection.png',
     aspectType: 'square',
     description:
-      'An intelligent machine learning application that analyzes text inputs and detects underlying emotional sentiment using Natural Language Processing and Scikit-learn algorithms.',
+      'Reads a text input, classifies the emotion behind it using NLP and Scikit-learn, and returns the result via a Flask web app.',
     technologies: ['Python', 'NLP', 'Scikit-learn', 'Flask', 'Machine Learning'],
     github: 'https://github.com/Itz-Ankit-Siwach/Emotion-Dectection-ML-Project',
     live: 'https://emotion-detection-using-text.onrender.com/',
     highlights: [
-      'Multi-class text classification pipeline for sentiment understanding',
-      'Text tokenization, feature extraction, and pre-processing pipeline',
-      'Deployed web app providing instant sentiment analysis predictions',
+      'Multi-class text classification pipeline for emotion detection',
+      'Tokenization, feature extraction, and preprocessing pipeline',
+      'Flask web app with instant prediction results',
     ],
   },
   {
@@ -51,14 +51,14 @@ const projectsData = [
     fallbackImage: '/price-prediction.jpg',
     aspectType: 'landscape',
     description:
-      'A Java-based machine learning model that predicts product prices based on multi-variate market features, implementing statistical regression algorithms.',
+      'Predicts product prices from market features using statistical regression, written in Java.',
     technologies: ['Java', 'Machine Learning', 'Regression Algorithms', 'Data Analysis'],
     github: 'https://github.com/Itz-Ankit-Siwach/Price-Predection-Model-In-Java',
     live: null,
     highlights: [
-      'Engineered in Java with custom regression modeling algorithms',
+      'Java regression model with custom algorithm implementation',
       'Data preprocessing, feature normalization, and market attribute analysis',
-      'Mathematical evaluation and residual error metric optimization',
+      'Residual error metrics and model evaluation',
     ],
   },
 ];
@@ -83,7 +83,7 @@ export default function Projects() {
             Featured <span className="text-gradient">Projects</span>
           </h2>
           <p className="section-subtitle">
-            Engineered systems demonstrating computer vision, NLP, and machine learning architectures.
+            Computer vision, NLP, and machine learning, shipped.
           </p>
         </motion.div>
 
@@ -298,7 +298,7 @@ export default function Projects() {
         >
           <div className="cta-text">
             <h4>Explore Full Engineering Repository</h4>
-            <p>Access open source repositories, algorithms, and experimental prototypes on GitHub.</p>
+            <p>Browse projects, algorithms, and prototypes on GitHub.</p>
           </div>
           <a
             href="https://github.com/Itz-Ankit-Siwach"

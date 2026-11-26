@@ -40,13 +40,12 @@ export default function Hero() {
 
           {/* Name & Headline */}
           <div className="hero-name-block">
-            <span className="hero-name-label">Hello, I'm</span>
             <h1 className="hero-name">Ankit Siwach</h1>
           </div>
 
           {/* Main Heading */}
           <h2 className="hero-heading">
-            Building <span className="text-gradient">Intelligent Systems</span> That Solve Real Problems.
+            Building <span className="text-gradient">Intelligent Systems</span> for Hard Problems.
           </h2>
 
           {/* Professional headline */}
@@ -56,8 +55,8 @@ export default function Hero() {
 
           {/* Short description */}
           <p className="hero-description">
-            I build intelligent applications powered by Generative AI, LLMs, Agentic AI and modern software engineering. 
-            I enjoy transforming complex problems into practical, scalable solutions.
+            I build LLM-powered applications, agentic workflows, and RAG pipelines.
+            Python, LangChain, and modern software engineering are my tools.
           </p>
 
           {/* Primary Action Buttons */}

@@ -22,7 +22,7 @@ export default function Education() {
             Higher <span className="text-gradient">Education</span>
           </h2>
           <p className="section-subtitle">
-            Formal foundations in Data Science, engineering principles, and computational theory.
+            Foundations in Data Science, engineering, and computational theory.
           </p>
         </motion.div>
 
@@ -61,7 +61,7 @@ export default function Education() {
                 <span className="spec-name">Data Science</span>
               </div>
               <p className="spec-summary">
-                Rigorous curriculum covering mathematical statistics, machine learning algorithms, 
+                Curriculum covering mathematical statistics, machine learning, 
                 data engineering, distributed systems, and predictive modeling.
               </p>
 

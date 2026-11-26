@@ -36,7 +36,7 @@ export default function Experience() {
             Professional <span className="text-gradient">Experience</span>
           </h2>
           <p className="section-subtitle">
-            Demonstrated engineering trajectory across AI development and enterprise platforms.
+            Engineering experience in AI development and enterprise platforms.
           </p>
         </motion.div>
 

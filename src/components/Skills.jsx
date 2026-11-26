@@ -14,7 +14,7 @@ export default function Skills() {
       badge: 'Primary Focus',
       icon: <FiCpu />,
       accent: '#8B5CF6',
-      description: 'Core expertise in large language models, retrieval augmented generation, and autonomous agent loops.',
+      description: 'LLMs, RAG, and autonomous agent loops with LangChain, Langgraph, and vector databases.',
       skills: [
         'Generative AI',
         'Agentic AI',
@@ -34,7 +34,7 @@ export default function Skills() {
       badge: 'Core Languages',
       icon: <FiCode />,
       accent: '#22D3EE',
-      description: 'Strong programming foundations across object-oriented and data-intensive scripting paradigms.',
+      description: 'Python, Java, Kotlin, JavaScript, and SQL across object-oriented and data-intensive domains.',
       skills: [
         'Python',
         'Java',
@@ -49,7 +49,7 @@ export default function Skills() {
       badge: 'Enterprise Platform',
       icon: <FiLayers />,
       accent: '#A78BFA',
-      description: 'Secondary enterprise capabilities with industry-leading digital experience platforms.',
+      description: 'AEM, Contentstack, and Edge Delivery Services for enterprise digital experience.',
       skills: [
         'AEM',
         'Contentstack',
@@ -62,7 +62,7 @@ export default function Skills() {
       badge: 'Engineering',
       icon: <FiTerminal />,
       accent: '#38BDF8',
-      description: 'End-to-end software development, architectural integration, and native mobile ecosystems.',
+      description: 'Android development, API integration, and software engineering end-to-end.',
       skills: [
         'Android Development',
         'API Integration',
@@ -86,7 +86,7 @@ export default function Skills() {
             Skills & <span className="text-gradient">Specializations</span>
           </h2>
           <p className="section-subtitle">
-            Curated technical capabilities anchored in AI/ML systems and modern software architecture.
+            AI/ML systems, programming languages, and enterprise platforms.
           </p>
         </motion.div>
 

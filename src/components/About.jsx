@@ -19,14 +19,14 @@ export default function About() {
       icon: <FiCode />,
       title: 'Modern Software Engineering',
       color: '#22D3EE',
-      description: 'Transforming complex algorithmic challenges into high-performance, maintainable software across backend and client platforms.',
+      description: 'Python, Java, Kotlin, and JavaScript for backend logic and client-side interfaces.',
       skills: ['Python', 'Java', 'Kotlin', 'JavaScript', 'SQL & APIs'],
     },
     {
       icon: <FiLayers />,
       title: 'Enterprise DXP & Delivery',
       color: '#A78BFA',
-      description: 'Secondary enterprise expertise integrating robust modern Digital Experience Platforms and headless CMS architectures.',
+      description: 'AEM and Contentstack for headless CMS and digital experience delivery.',
       skills: ['AEM', 'Contentstack', 'Edge Delivery Services (EDS)'],
     },
   ];
@@ -86,13 +86,10 @@ export default function About() {
             >
               <div className="about-bio-container">
                 <p className="bio-lead">
-                  I am a software engineer focused on <strong>Artificial Intelligence, Machine Learning and Generative AI</strong>. 
-                  My interests include building LLM-powered applications, RAG pipelines, agentic workflows and intelligent software systems.
+                  I build <strong>AI and Generative AI systems</strong>: LLM-powered applications, RAG pipelines, and agentic workflows with LangChain and vector retrieval.
                 </p>
                 <p className="bio-secondary">
-                  I also have experience with DXP platforms such as <strong>AEM</strong> and <strong>Contentstack</strong>, 
-                  along with Python and modern software development. I enjoy transforming complex problems into practical, 
-                  scalable solutions that drive tangible value.
+                  I also work with DXP platforms like <strong>AEM</strong> and <strong>Contentstack</strong>, alongside Python and modern software development to ship practical solutions.
                 </p>
 
                 {/* Key Metrics / Highlights Strip */}
