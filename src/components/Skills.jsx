@@ -1,132 +1,59 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { FiCpu, FiCode, FiLayers, FiTerminal } from 'react-icons/fi';
+import { skillGroups } from '../data/portfolioData';
 import './Skills.css';
 
 export default function Skills() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
-  const skillGroups = [
-    {
-      id: 'ai-genai',
-      category: 'AI & Generative AI',
-      badge: 'Primary Focus',
-      icon: <FiCpu />,
-      accent: '#8B5CF6',
-      description: 'LLMs, RAG, and autonomous agent loops with LangChain, Langgraph, and vector databases.',
-      skills: [
-        'Generative AI',
-        'Agentic AI',
-        'RAG',
-        'LLMs',
-        'LangChain',
-        'Langgraph',
-        'VectorDB & Pinecone',
-        'Model Context Protocol (MCP)',
-        'Machine Learning',
-        'NLP',
-      ],
-    },
-    {
-      id: 'programming',
-      category: 'Programming',
-      badge: 'Core Languages',
-      icon: <FiCode />,
-      accent: '#22D3EE',
-      description: 'Python, Java, Kotlin, JavaScript, and SQL across object-oriented and data-intensive domains.',
-      skills: [
-        'Python',
-        'Java',
-        'Kotlin',
-        'JavaScript',
-        'SQL',
-      ],
-    },
-    {
-      id: 'dxp-cms',
-      category: 'DXP & CMS',
-      badge: 'Enterprise Platform',
-      icon: <FiLayers />,
-      accent: '#A78BFA',
-      description: 'AEM, Contentstack, and Edge Delivery Services for enterprise digital experience.',
-      skills: [
-        'AEM',
-        'Contentstack',
-        'Edge Delivery Services',
-      ],
-    },
-    {
-      id: 'development',
-      category: 'Development',
-      badge: 'Engineering',
-      icon: <FiTerminal />,
-      accent: '#38BDF8',
-      description: 'Android development, API integration, and software engineering end-to-end.',
-      skills: [
-        'Android Development',
-        'API Integration',
-        'Software Engineering',
-      ],
-    },
-  ];
-
   return (
     <section id="skills" className="skills-section">
       <div className="container" ref={ref}>
-        {/* Section Header */}
         <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 25 }}
+          className="editorial-header"
+          initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <div className="section-label">TECHNICAL COMPETENCIES</div>
-          <h2 className="section-title">
-            Skills & <span className="text-gradient">Specializations</span>
+          <div className="editorial-header-top">
+            <span className="section-index">03 // TECHNICAL MATRIX</span>
+            <span className="section-meta-tag">8 CORE DOMAINS</span>
+          </div>
+          <h2 className="editorial-title">
+            Technical <span className="accent-word">Capabilities.</span>
           </h2>
-          <p className="section-subtitle">
-            AI/ML systems, programming languages, and enterprise platforms.
+          <p className="editorial-subtitle">
+            Languages, AI/ML frameworks, agentic orchestration, and enterprise platforms used in production.
           </p>
         </motion.div>
 
-        {/* Categories Grid */}
-        <div className="skills-categories-grid">
+        <div className="skills-bento-grid">
           {skillGroups.map((group, idx) => (
-            <motion.div
+            <motion.article
               key={group.id}
-              className={`glass-card skill-group-card ${group.id === 'ai-genai' ? 'primary-group' : ''}`}
-              initial={{ opacity: 0, y: 30 }}
+              className={`skill-bento-card ${group.span === 'wide' ? 'span-wide' : group.span === 'full' ? 'span-full' : ''
+                }`}
+              initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.55, delay: 0.15 + idx * 0.1 }}
-              style={{ '--group-accent': group.accent }}
+              transition={{ duration: 0.5, delay: 0.08 + idx * 0.05 }}
             >
-              {/* Card Header */}
-              <div className="group-card-header">
-                <div className="group-icon-wrapper" style={{ color: group.accent }}>
-                  {group.icon}
-                </div>
-                <div className="group-title-block">
-                  <div className="group-badge">{group.badge}</div>
-                  <h3 className="group-category-title">{group.category}</h3>
-                </div>
+              <div className="skill-card-head">
+                <span className="skill-index">{group.index}</span>
+                <span className="skill-count">{group.skills.length} ITEMS</span>
               </div>
 
-              <p className="group-desc">{group.description}</p>
+              <h3 className="skill-category-title">{group.category}</h3>
+              <p className="skill-category-desc">{group.description}</p>
 
-              {/* Skills Badges - Uniformly and beautifully highlighted */}
-              <div className="skills-pill-cloud">
-                {group.skills.map((skillName) => (
-                  <span
-                    key={skillName}
-                    className="skill-pill"
-                  >
-                    <span className="pill-dot" />
-                    {skillName}
+              <div className="skill-tags-wrap">
+                {group.skills.map((skill) => (
+                  <span key={skill} className="skill-tag">
+                    {skill}
                   </span>
                 ))}
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

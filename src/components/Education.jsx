@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { FiAward, FiCalendar, FiBookOpen, FiCheckCircle } from 'react-icons/fi';
+import { FiAward, FiCalendar, FiMapPin, FiCheck } from 'react-icons/fi';
+import { educationData } from '../data/portfolioData';
 import './Education.css';
 
 export default function Education() {
@@ -10,80 +11,59 @@ export default function Education() {
   return (
     <section id="education" className="education-section">
       <div className="container" ref={ref}>
-        {/* Section Header */}
         <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 25 }}
+          className="editorial-header"
+          initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <div className="section-label">ACADEMIC BACKGROUND</div>
-          <h2 className="section-title">
-            Higher <span className="text-gradient">Education</span>
+          <div className="editorial-header-top">
+            <span className="section-index">05 // ACADEMIC FOUNDATION</span>
+            <span className="section-meta-tag">{educationData.duration}</span>
+          </div>
+          <h2 className="editorial-title">
+            Higher <span className="accent-word">Education.</span>
           </h2>
-          <p className="section-subtitle">
-            Foundations in Data Science, engineering, and computational theory.
-          </p>
         </motion.div>
 
-        {/* Clean Education Card */}
         <motion.div
-          className="education-card-wrapper"
-          initial={{ opacity: 0, y: 30 }}
+          className="edu-editorial-grid"
+          initial={{ opacity: 0, y: 26 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.65, delay: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
         >
-          <div className="glass-card education-card">
-            <div className="edu-top-row">
-              <div className="edu-icon-box">
+          <div className="edu-primary-col">
+            <div className="edu-meta-strip">
+              <span className="edu-gpa-badge">
                 <FiAward />
-              </div>
-              <div className="edu-main-info">
-                <div className="edu-badge-row">
-                  <span className="edu-type-pill">Undergraduate Degree</span>
-                  <div className="edu-duration">
-                    <FiCalendar className="cal-icon" />
-                    <span>2021 – 2025</span>
-                  </div>
-                </div>
-                <h3 className="institution-name">Lovely Professional University</h3>
-                <h4 className="degree-name">Bachelor of Technology (B.Tech)</h4>
-              </div>
+                <span>{educationData.gpa}</span>
+              </span>
+              <span className="edu-duration-tag">
+                <FiCalendar />
+                <span>{educationData.duration}</span>
+              </span>
+              <span className="edu-location-tag">
+                <FiMapPin />
+                <span>{educationData.location}</span>
+              </span>
             </div>
 
-            <div className="edu-divider" />
+            <h3 className="edu-institution">{educationData.institution}</h3>
+            <p className="edu-degree">{educationData.degree}</p>
+            <p className="edu-field">{educationData.field}</p>
+            <p className="edu-summary">{educationData.summary}</p>
+          </div>
 
-            {/* Specialization & Coursework highlight */}
-            <div className="edu-specialization-box">
-              <div className="spec-label-row">
-                <FiBookOpen className="spec-icon" />
-                <span className="spec-title">Specialization:</span>
-                <span className="spec-name">Data Science</span>
-              </div>
-              <p className="spec-summary">
-                Curriculum covering mathematical statistics, machine learning, 
-                data engineering, distributed systems, and predictive modeling.
-              </p>
-
-              <div className="spec-highlights-grid">
-                <div className="spec-item">
-                  <FiCheckCircle className="spec-check" />
-                  <span>Machine Learning & Deep Neural Models</span>
-                </div>
-                <div className="spec-item">
-                  <FiCheckCircle className="spec-check" />
-                  <span>Data Structures & Algorithmic Complexity</span>
-                </div>
-                <div className="spec-item">
-                  <FiCheckCircle className="spec-check" />
-                  <span>Natural Language Processing & Analytics</span>
-                </div>
-                <div className="spec-item">
-                  <FiCheckCircle className="spec-check" />
-                  <span>Database Systems & Statistical Inference</span>
-                </div>
-              </div>
-            </div>
+          <div className="edu-coursework-col">
+            <span className="edu-col-label">CORE COURSEWORK</span>
+            <ul className="edu-coursework-list">
+              {educationData.coursework.map((course) => (
+                <li key={course}>
+                  <FiCheck className="edu-check" />
+                  <span>{course}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </motion.div>
       </div>

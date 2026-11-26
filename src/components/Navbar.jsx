@@ -1,17 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiDownload, FiMenu, FiX } from 'react-icons/fi';
+import { navItems, siteMeta } from '../data/portfolioData';
 import './Navbar.css';
-
-const navItems = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Education', href: '#education' },
-  { label: 'Contact', href: '#contact' },
-];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -19,11 +10,10 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+    const sectionIds = navItems.map((item) => item.href.replace('#', ''));
 
-      // Scrollspy logic
-      const sectionIds = ['home', 'about', 'experience', 'skills', 'projects', 'education', 'contact'];
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 36);
       const scrollPosition = window.scrollY + 220;
 
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -43,21 +33,17 @@ export default function Navbar() {
   const handleNavClick = (href) => {
     setMenuOpen(false);
     const id = href.replace('#', '');
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <motion.header
       className={`site-navbar ${scrolled ? 'navbar-scrolled' : ''}`}
-      initial={{ y: -80, opacity: 0 }}
+      initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="navbar-container">
-        {/* Brand Logo */}
+      <div className="navbar-shell">
         <a
           href="#home"
           className="brand-logo"
@@ -65,16 +51,12 @@ export default function Navbar() {
             e.preventDefault();
             handleNavClick('#home');
           }}
-          aria-label="Ankit Siwach - Home"
+          aria-label="Ankit Siwach — Home"
         >
-          <span className="logo-icon-box">AI</span>
-          <div className="logo-text-block">
-            <span className="logo-name">ANKIT SIWACH</span>
-            <span className="logo-sub">AI/ML ENGINEER</span>
-          </div>
+          <span className="logo-mark">AS</span>
+          <span className="logo-name">{siteMeta.name}</span>
         </a>
 
-        {/* Desktop Nav Links */}
         <nav className="desktop-nav-menu" aria-label="Main Navigation">
           <ul className="nav-list">
             {navItems.map((item) => {
@@ -86,12 +68,12 @@ export default function Navbar() {
                     className={`nav-button ${isActive ? 'nav-button-active' : ''}`}
                     onClick={() => handleNavClick(item.href)}
                   >
-                    {item.label}
+                    <span className="nav-button-label">{item.label}</span>
                     {isActive && (
                       <motion.span
                         className="active-indicator"
                         layoutId="activeNavIndicator"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                       />
                     )}
                   </button>
@@ -101,40 +83,38 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        {/* Right Action: Download Resume Button */}
         <div className="nav-actions">
           <a
-            href="/assets/resume.pdf"
+            href={siteMeta.resume}
             target="_blank"
             rel="noopener noreferrer"
             className="resume-nav-btn"
             id="nav-download-resume-btn"
             aria-label="Download Resume"
           >
-            <FiDownload className="resume-icon" />
+            <FiDownload />
             <span>Resume</span>
           </a>
 
-          {/* Mobile Hamburger Toggle */}
           <button
             className="mobile-toggle-btn"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
           >
             {menuOpen ? <FiX /> : <FiMenu />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             className="mobile-drawer"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
           >
             <div className="mobile-nav-inner">
               {navItems.map((item) => {
@@ -153,7 +133,7 @@ export default function Navbar() {
               })}
 
               <a
-                href="/assets/resume.pdf"
+                href={siteMeta.resume}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary mobile-resume-btn"

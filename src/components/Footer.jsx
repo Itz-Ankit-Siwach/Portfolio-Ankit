@@ -1,38 +1,41 @@
 import { FiGithub, FiLinkedin, FiMail, FiPhone, FiArrowUp } from 'react-icons/fi';
+import { navItems, siteMeta } from '../data/portfolioData';
 import './Footer.css';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const scrollTo = (id) => {
+  const scrollTo = (href) => {
+    const id = href.replace('#', '');
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <footer className="site-footer">
       <div className="container footer-container">
-        {/* Top Info */}
         <div className="footer-top-row">
           <div className="footer-brand">
-            <span className="footer-logo">Ankit Siwach</span>
+            <span className="footer-logo">{siteMeta.name}</span>
             <p className="footer-tagline">
-              AI/ML Engineer · Generative AI · Agentic AI · RAG · LLMs
+              {siteMeta.role} · {siteMeta.location}
             </p>
           </div>
 
-          <div className="footer-nav">
-            <button onClick={() => scrollTo('home')} className="footer-link">Home</button>
-            <button onClick={() => scrollTo('about')} className="footer-link">About</button>
-            <button onClick={() => scrollTo('experience')} className="footer-link">Experience</button>
-            <button onClick={() => scrollTo('skills')} className="footer-link">Skills</button>
-            <button onClick={() => scrollTo('projects')} className="footer-link">Projects</button>
-            <button onClick={() => scrollTo('education')} className="footer-link">Education</button>
-            <button onClick={() => scrollTo('contact')} className="footer-link">Contact</button>
-          </div>
+          <nav className="footer-nav" aria-label="Footer Navigation">
+            {navItems.map((item) => (
+              <button
+                key={item.label}
+                onClick={() => scrollTo(item.href)}
+                className="footer-link"
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
 
           <div className="footer-socials">
             <a
-              href="https://www.linkedin.com/in/itz-ankit-siwach/"
+              href={siteMeta.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="footer-social-btn"
@@ -41,7 +44,7 @@ export default function Footer() {
               <FiLinkedin />
             </a>
             <a
-              href="https://github.com/Itz-Ankit-Siwach"
+              href={siteMeta.github}
               target="_blank"
               rel="noopener noreferrer"
               className="footer-social-btn"
@@ -50,17 +53,17 @@ export default function Footer() {
               <FiGithub />
             </a>
             <a
-              href="mailto:ankitsiwach3011@gmail.com"
+              href={`mailto:${siteMeta.email}`}
               className="footer-social-btn"
               aria-label="Email"
             >
               <FiMail />
             </a>
             <a
-              href="tel:+917206679930"
+              href={siteMeta.phoneHref}
               className="footer-social-btn"
-              aria-label="Phone: +91 7206679930"
-              title="+91 7206679930"
+              aria-label={`Phone: ${siteMeta.phone}`}
+              title={siteMeta.phone}
             >
               <FiPhone />
             </a>
@@ -76,10 +79,10 @@ export default function Footer() {
 
         <div className="footer-bottom-row">
           <p className="copyright-text">
-            &copy; {currentYear} Ankit Siwach. All rights reserved.
+            &copy; {currentYear} {siteMeta.name}. All rights reserved.
           </p>
           <p className="footer-built-text">
-            Designed & Engineered with React, Framer Motion & Modern CSS.
+            REACT · FRAMER MOTION · MIDNIGHT EDITORIAL
           </p>
         </div>
       </div>

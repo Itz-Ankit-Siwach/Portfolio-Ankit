@@ -5,6 +5,9 @@ export default function ParticleCanvas() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -25,12 +28,13 @@ export default function ParticleCanvas() {
       reset() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 0.25;
-        this.vy = (Math.random() - 0.5) * 0.25;
-        this.size = Math.random() * 1.5 + 0.5;
-        this.alpha = Math.random() * 0.45 + 0.1;
-        // Electric violet (139, 92, 246) or Cyan (34, 211, 238)
-        this.color = Math.random() > 0.45 ? '139, 92, 246' : '34, 211, 238';
+        this.vx = (Math.random() - 0.5) * 0.22;
+        this.vy = (Math.random() - 0.5) * 0.22;
+        this.size = Math.random() * 1.4 + 0.5;
+        this.alpha = Math.random() * 0.35 + 0.08;
+        // Coral (#FF6B50 -> 255,107,80) primary, subtle white/violet secondary
+        const roll = Math.random();
+        this.color = roll > 0.45 ? '255, 107, 80' : roll > 0.2 ? '245, 245, 245' : '139, 92, 246';
       }
       update() {
         this.x += this.vx;
@@ -47,7 +51,7 @@ export default function ParticleCanvas() {
       }
     }
 
-    const count = Math.min(80, Math.floor(window.innerWidth / 16));
+    const count = Math.min(56, Math.floor(window.innerWidth / 22));
     for (let i = 0; i < count; i++) {
       particles.push(new Particle());
     }
@@ -58,11 +62,11 @@ export default function ParticleCanvas() {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 90) {
+          if (dist < 100) {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(139, 92, 246, ${0.07 * (1 - dist / 90)})`;
+            ctx.strokeStyle = `rgba(255, 107, 80, ${0.06 * (1 - dist / 100)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -71,12 +75,14 @@ export default function ParticleCanvas() {
     };
 
     const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach((p) => {
-        p.update();
-        p.draw();
-      });
-      drawLines();
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.update();
+          p.draw();
+        }
+        drawLines();
+      }
       animId = requestAnimationFrame(animate);
     };
     animate();

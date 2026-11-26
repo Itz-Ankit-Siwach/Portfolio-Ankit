@@ -1,66 +1,125 @@
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { FiDownload, FiMail, FiGithub, FiLinkedin, FiArrowRight, FiPhone } from 'react-icons/fi';
+import { heroData, siteMeta } from '../data/portfolioData';
 import AINeuralVisual from './AINeuralVisual';
 import './Hero.css';
 
 export default function Hero() {
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24 });
+
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [5, -5]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-6, 6]);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="home" className="hero-section">
+    <section
+      id="home"
+      className="hero-section"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div className="hero-atmosphere" aria-hidden="true">
+        <div className="hero-glow-coral" />
+        <div className="hero-glow-violet" />
+        <div className="hero-grid-lines" />
+      </div>
+
       <div className="container hero-container">
-        {/* Left content */}
-        <motion.div
-          className="hero-content"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-        >
-          {/* Small introductory label with profile avatar */}
+        <div className="hero-content">
           <motion.div
-            className="hero-badge"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.15 }}
+            className="hero-eyebrow"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
           >
             <img
-              src="/assets/profile-pic.jpeg"
-              alt="Ankit Siwach"
+              src={siteMeta.avatar}
+              alt={siteMeta.name}
               className="hero-badge-avatar"
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = '/profile-pic.jpeg';
-              }}
             />
             <span className="badge-pulse" />
-            <span className="badge-text">AI / ML ENGINEER</span>
+            <span className="badge-text">{heroData.badge}</span>
           </motion.div>
 
-          {/* Name & Headline */}
-          <div className="hero-name-block">
-            <h1 className="hero-name">Ankit Siwach</h1>
-          </div>
+          <motion.div
+            className="hero-identity-row"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+          >
+            <span className="hero-name">{siteMeta.name}</span>
+            <span className="hero-location-sep">/</span>
+            <span className="hero-location">{siteMeta.location}</span>
+          </motion.div>
 
-          {/* Main Heading */}
-          <h2 className="hero-heading">
-            Building <span className="text-gradient">Intelligent Systems</span> for Hard Problems.
-          </h2>
+          <h1 className="hero-display-headline" aria-label={heroData.headlineWords.join(' ')}>
+            {heroData.headlineWords.map((word, index) => (
+              <span key={word + index} className="headline-word-mask">
+                <motion.span
+                  className={`headline-word ${index === 1 || index === 2 ? 'headline-accent' : ''}`}
+                  initial={{ y: '110%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.14 + index * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {word}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
 
-          {/* Professional headline */}
-          <p className="hero-subheadline">
-            AI/ML Engineer <span className="sep">|</span> Generative AI <span className="sep">|</span> Agentic AI <span className="sep">|</span> RAG <span className="sep">|</span> LLMs
-          </p>
+          <motion.div
+            className="hero-focus-strip"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.45 }}
+          >
+            {heroData.subheadline.map((item, i) => (
+              <span key={item} className="focus-token">
+                {item}
+                {i < heroData.subheadline.length - 1 && <span className="focus-dot">·</span>}
+              </span>
+            ))}
+          </motion.div>
 
-          {/* Short description */}
-          <p className="hero-description">
-            I build LLM-powered applications, agentic workflows, and RAG pipelines.
-            Python, LangChain, and modern software engineering are my tools.
-          </p>
+          <motion.p
+            className="hero-description"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.52 }}
+          >
+            {heroData.description}
+          </motion.p>
 
-          {/* Primary Action Buttons */}
-          <div className="hero-primary-actions">
+          <motion.div
+            className="hero-actions-row"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.6 }}
+          >
             <button
               onClick={() => scrollTo('projects')}
               className="btn-primary hero-btn"
@@ -75,14 +134,18 @@ export default function Hero() {
               id="hero-lets-connect-btn"
             >
               <FiMail />
-              <span>Let's Connect</span>
+              <span>Let&apos;s Connect</span>
             </button>
-          </div>
+          </motion.div>
 
-          {/* Secondary links */}
-          <div className="hero-secondary-links">
+          <motion.div
+            className="hero-secondary-links"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.7 }}
+          >
             <a
-              href="https://www.linkedin.com/in/itz-ankit-siwach/"
+              href={siteMeta.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="secondary-link"
@@ -92,7 +155,7 @@ export default function Hero() {
               <span>LinkedIn</span>
             </a>
             <a
-              href="https://github.com/Itz-Ankit-Siwach"
+              href={siteMeta.github}
               target="_blank"
               rel="noopener noreferrer"
               className="secondary-link"
@@ -102,59 +165,48 @@ export default function Hero() {
               <span>GitHub</span>
             </a>
             <a
-              href="tel:+917206679930"
-              className="secondary-link phone-link"
+              href={siteMeta.phoneHref}
+              className="secondary-link"
               id="hero-phone-link"
-              title="Call / WhatsApp: +91 7206679930"
+              title={`Call / WhatsApp: ${siteMeta.phone}`}
             >
               <FiPhone />
-              <span>+91 7206679930</span>
+              <span>{siteMeta.phone}</span>
             </a>
             <a
-              href="/assets/resume.pdf"
+              href={siteMeta.resume}
               target="_blank"
               rel="noopener noreferrer"
               className="secondary-link resume-link"
               id="hero-resume-link"
             >
               <FiDownload />
-              <span>Download Resume</span>
+              <span>Resume PDF</span>
             </a>
-          </div>
+          </motion.div>
+        </div>
 
-          {/* Quick tech highlights pills */}
-          <div className="hero-highlights">
-            <span className="highlight-pill">🧠 LLMs & Agentic AI</span>
-            <span className="highlight-pill">⚡ LangChain & RAG</span>
-            <span className="highlight-pill">🐍 Python Engineering</span>
-            <span className="highlight-pill">🌐 DXP (AEM / Contentstack)</span>
-          </div>
-        </motion.div>
-
-        {/* Right side - Elegant AI Inspired Visual */}
         <motion.div
           className="hero-visual-wrapper"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.25, ease: 'easeOut' }}
+          style={{ rotateX, rotateY, transformPerspective: 1100 }}
+          initial={{ opacity: 0, scale: 0.94, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
         >
           <AINeuralVisual />
         </motion.div>
       </div>
 
-      {/* Subtle Scroll Down Prompt */}
       <motion.button
-        className="hero-scroll-btn"
+        className="hero-scroll-cue"
         onClick={() => scrollTo('about')}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
+        transition={{ delay: 0.95 }}
         aria-label="Scroll to About section"
       >
-        <span className="mouse-icon">
-          <span className="mouse-wheel" />
-        </span>
-        <span className="scroll-text">EXPLORE</span>
+        <span className="scroll-line" />
+        <span className="scroll-label">SCROLL</span>
       </motion.button>
     </section>
   );
