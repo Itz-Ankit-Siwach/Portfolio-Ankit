@@ -1,8 +1,11 @@
-import { useState, useRef } from 'react';
+import { lazy, Suspense, useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { FiMail, FiLinkedin, FiGithub, FiSend, FiArrowUpRight, FiCheck, FiPhone } from 'react-icons/fi';
 import { siteMeta } from '../data/portfolioData';
+import { WebGLErrorBoundary, useSceneCapabilities } from './three/WebGLGuard';
 import './Contact.css';
+
+const SpatialTypography = lazy(() => import('./three/SpatialTypography'));
 
 const contactChannels = [
   {
@@ -38,6 +41,7 @@ const contactChannels = [
 export default function Contact() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
+  const { containerRef: spatialRef, inView: spatialInView, canRenderWebGL } = useSceneCapabilities('120px');
   const [formSent, setFormSent] = useState(false);
 
   const handleSubmit = (e) => {
@@ -83,6 +87,20 @@ export default function Contact() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.12 }}
           >
+            {canRenderWebGL && (
+              <div ref={spatialRef} className="contact-spatial-card" aria-hidden="true">
+                <div className="spatial-card-bar">
+                  <span className="spatial-bar-tag">3D MONOGRAM // EXTRUDED</span>
+                  <span className="spatial-bar-hint">MOVE POINTER</span>
+                </div>
+                <WebGLErrorBoundary fallback={null}>
+                  <Suspense fallback={null}>
+                    <SpatialTypography inView={spatialInView} />
+                  </Suspense>
+                </WebGLErrorBoundary>
+              </div>
+            )}
+
             <div className="contact-channels-list">
               {contactChannels.map((channel) => (
                 <a

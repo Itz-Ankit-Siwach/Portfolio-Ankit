@@ -47,6 +47,13 @@
   -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, black 25%, transparent 80%);
 }
 
+.hero-webgl-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.78;
+  pointer-events: none;
+}
+
 .hero-container {
   position: relative;
   z-index: 2;

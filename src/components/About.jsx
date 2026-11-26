@@ -1,8 +1,11 @@
-import { useRef, useState, useEffect } from 'react';
+import { lazy, Suspense, useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowUpRight, FiMapPin } from 'react-icons/fi';
 import { aboutData, editorialStats, siteMeta } from '../data/portfolioData';
+import { WebGLErrorBoundary, useSceneCapabilities } from './three/WebGLGuard';
 import './About.css';
+
+const LiquidChromeObject = lazy(() => import('./three/LiquidChromeObject'));
 
 function AnimatedStat({ value, decimals = 0, suffix = '', inView }) {
   const [display, setDisplay] = useState(decimals ? value.toFixed(decimals) : String(value));
@@ -44,6 +47,7 @@ function AnimatedStat({ value, decimals = 0, suffix = '', inView }) {
 export default function About() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
+  const { containerRef: chromeRef, inView: chromeInView, canRenderWebGL } = useSceneCapabilities('120px');
 
   const scrollToContact = () => {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
@@ -105,9 +109,24 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Right: Cardly-Inspired Dark Editorial Profile Card */}
-          <motion.aside
-            className="cardly-profile-card"
+          {/* Right: Spatial Chrome Object + Cardly-Inspired Dark Editorial Profile Card */}
+          <div className="about-aside-stack">
+            {canRenderWebGL && (
+              <div ref={chromeRef} className="about-chrome-card" aria-hidden="true">
+                <div className="chrome-card-meta">
+                  <span className="chrome-tag">SPATIAL CORE // WEBGL</span>
+                  <span className="chrome-hint">DRAG / HOVER</span>
+                </div>
+                <WebGLErrorBoundary fallback={<div className="chrome-fallback-orb" />}>
+                  <Suspense fallback={<div className="chrome-fallback-orb" />}>
+                    <LiquidChromeObject inView={chromeInView} />
+                  </Suspense>
+                </WebGLErrorBoundary>
+              </div>
+            )}
+
+            <motion.aside
+              className="cardly-profile-card"
             initial={{ opacity: 0, y: 28 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.65, delay: 0.2 }}
@@ -207,6 +226,7 @@ export default function About() {
               </a>
             </div>
           </motion.aside>
+          </div>
         </div>
       </div>
     </section>

@@ -188,6 +188,83 @@
   color: var(--text-muted);
 }
 
+.project-case-featured,
+.project-case-card {
+  position: relative;
+}
+
+.tilt-3d-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--sheen-opacity, 0);
+  background: radial-gradient(
+    420px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(255, 107, 80, 0.08),
+    transparent 60%
+  );
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+.media-switcher-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.media-switch-pill {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.media-switch-pill:hover,
+.media-switch-pill.active {
+  border-color: var(--accent-coral);
+  color: var(--accent-coral);
+  background: var(--accent-coral-dim);
+}
+
+.liquid-shader-canvas {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.liquid-base-img {
+  position: relative;
+  z-index: 1;
+  max-height: 100%;
+  transition: opacity 0.25s ease;
+}
+
+.liquid-base-img.is-shader-ready {
+  opacity: 0;
+}
+
+.liquid-webgl-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.liquid-webgl-overlay.is-visible {
+  opacity: 1;
+}
+
 .media-viewport {
   overflow: hidden;
   background: #08080A;

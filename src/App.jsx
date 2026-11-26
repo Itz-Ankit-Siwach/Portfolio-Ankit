@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { FiArrowUp } from 'react-icons/fi';
 import ParticleCanvas from './components/ParticleCanvas';
+import InteractiveCursor from './components/InteractiveCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -19,6 +20,7 @@ function App() {
       <div className="mesh-bg" aria-hidden="true" />
       <div className="grain-overlay" aria-hidden="true" />
       <ParticleCanvas />
+      <InteractiveCursor />
       <Navbar />
       <main>
         <Hero />

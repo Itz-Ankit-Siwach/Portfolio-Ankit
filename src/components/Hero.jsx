@@ -1,10 +1,16 @@
+import { lazy, Suspense, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { FiDownload, FiMail, FiGithub, FiLinkedin, FiArrowRight, FiPhone } from 'react-icons/fi';
 import { heroData, siteMeta } from '../data/portfolioData';
 import AINeuralVisual from './AINeuralVisual';
+import { WebGLErrorBoundary, useSceneCapabilities } from './three/WebGLGuard';
 import './Hero.css';
 
+const NeuralNetworkHero = lazy(() => import('./three/NeuralNetworkHero'));
+
 export default function Hero() {
+  const { containerRef, inView, isMobile, canRenderWebGL } = useSceneCapabilities('100px');
+  const pointerRef = useRef({ x: 0, y: 0 });
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -20,11 +26,15 @@ export default function Hero() {
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     mouseX.set(x);
     mouseY.set(y);
+    pointerRef.current.x = x * 2;
+    pointerRef.current.y = -y * 2;
   };
 
   const handleMouseLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
+    pointerRef.current.x = 0;
+    pointerRef.current.y = 0;
   };
 
   const scrollTo = (id) => {
@@ -33,6 +43,7 @@ export default function Hero() {
 
   return (
     <section
+      ref={containerRef}
       id="home"
       className="hero-section"
       onMouseMove={handleMouseMove}
@@ -42,6 +53,19 @@ export default function Hero() {
         <div className="hero-glow-coral" />
         <div className="hero-glow-violet" />
         <div className="hero-grid-lines" />
+        {canRenderWebGL && (
+          <div className="hero-webgl-layer">
+            <WebGLErrorBoundary fallback={null}>
+              <Suspense fallback={null}>
+                <NeuralNetworkHero
+                  inView={inView}
+                  isMobile={isMobile}
+                  pointerRef={pointerRef}
+                />
+              </Suspense>
+            </WebGLErrorBoundary>
+          </div>
+        )}
       </div>
 
       <div className="container hero-container">

@@ -1,16 +1,23 @@
-import { useState, useRef } from 'react';
+import { lazy, Suspense, useState, useRef } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { FiGithub, FiExternalLink, FiArrowUpRight, FiX, FiCheck } from 'react-icons/fi';
 import { projectsData, siteMeta } from '../data/portfolioData';
+import Tilt3DCard from './Tilt3DCard';
+import { WebGLErrorBoundary, useSceneCapabilities } from './three/WebGLGuard';
 import './Projects.css';
+
+const LiquidImageShader = lazy(() => import('./three/LiquidImageShader'));
 
 export default function Projects() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
+  const { containerRef: shaderRef, inView: shaderInView, canRenderWebGL } = useSceneCapabilities('120px');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [previewIdx, setPreviewIdx] = useState(0);
 
   const featured = projectsData.find((p) => p.isFeatured);
   const secondary = projectsData.filter((p) => !p.isFeatured);
+  const activePreview = projectsData[previewIdx] || featured;
 
   return (
     <section id="projects" className="projects-section">
@@ -36,8 +43,9 @@ export default function Projects() {
         {/* Midnight Editorial Bento + News Print Layout */}
         <div className="projects-bento">
           {featured && (
-            <motion.article
+            <Tilt3DCard
               className="project-case-featured"
+              maxTilt={3.5}
               initial={{ opacity: 0, y: 28 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.1 }}
@@ -116,28 +124,75 @@ export default function Projects() {
                 </div>
               </div>
 
-              <div className="case-featured-media" onClick={() => setSelectedProject(featured)}>
-                <div className="media-frame-bar">
-                  <span>PREVIEW // HANDTRACK.EXE</span>
-                  <span>OPEN CASE STUDY ↗</span>
+              <div
+                ref={shaderRef}
+                className="case-featured-media"
+                onClick={() => setSelectedProject(activePreview)}
+              >
+                <div className="media-frame-bar" onClick={(e) => e.stopPropagation()}>
+                  <span>PREVIEW // {activePreview.caseNumber}</span>
+                  <div className="media-switcher-pills">
+                    {projectsData.map((p, i) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        className={`media-switch-pill ${i === previewIdx ? 'active' : ''}`}
+                        onClick={() => setPreviewIdx(i)}
+                        aria-label={`Preview ${p.title}`}
+                      >
+                        0{i + 1}
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 <div className="media-viewport">
-                  <img
-                    src={featured.image}
-                    alt={featured.title}
-                    loading="lazy"
-                    className="case-img"
-                  />
+                  {canRenderWebGL ? (
+                    <WebGLErrorBoundary
+                      fallback={
+                        <img
+                          src={activePreview.image}
+                          alt={activePreview.title}
+                          loading="lazy"
+                          className="case-img"
+                        />
+                      }
+                    >
+                      <Suspense
+                        fallback={
+                          <img
+                            src={activePreview.image}
+                            alt={activePreview.title}
+                            loading="lazy"
+                            className="case-img"
+                          />
+                        }
+                      >
+                        <LiquidImageShader
+                          imageSrc={activePreview.image}
+                          alt={activePreview.title}
+                          inView={shaderInView}
+                        />
+                      </Suspense>
+                    </WebGLErrorBoundary>
+                  ) : (
+                    <img
+                      src={activePreview.image}
+                      alt={activePreview.title}
+                      loading="lazy"
+                      className="case-img"
+                    />
+                  )}
                 </div>
               </div>
-            </motion.article>
+            </Tilt3DCard>
           )}
 
           {/* Asymmetric Secondary Cases */}
           <div className="projects-secondary-grid">
             {secondary.map((project, idx) => (
-              <motion.article
+              <Tilt3DCard
                 key={project.id}
+                maxTilt={4.5}
                 className={`project-case-card ${idx === 0 ? 'ratio-major' : 'ratio-minor'}`}
                 initial={{ opacity: 0, y: 26 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -204,7 +259,7 @@ export default function Projects() {
                     </button>
                   </div>
                 </div>
-              </motion.article>
+              </Tilt3DCard>
             ))}
           </div>
         </div>
